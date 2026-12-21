@@ -2,6 +2,13 @@
 Changelog
 =========
 
+Unreleased
+~~~~~~~~~~
+
+* Validação de inscrição estadual rejeita UFs desconhecidas ou malformadas e
+  entradas vazias ou compostas por espaços (#80).
+
+
 0.0.0 (2019-06-07)
 ~~~~~~~~~~~~~~~~~~
 
@@ -65,5 +72,3 @@ Changelog
   cadastro fiscal da SEFAZ-MS (e-CCE, para comércio, indústria e serviço), além
   da iniciada por 28 (inscrições antigas e cadastro rural). O cálculo do dígito
   verificador é o mesmo (#76).
-* Validação de inscrição estadual rejeita UFs desconhecidas e entradas vazias
-  ou compostas por espaços (#80).

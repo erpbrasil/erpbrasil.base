@@ -98,6 +98,9 @@ PARAMETERS = {
 
 
 def validar(uf, inscr_est):
+    if len(uf) != 2:
+        return False
+
     if not inscr_est.strip():
         return False
 

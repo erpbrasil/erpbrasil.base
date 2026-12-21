@@ -410,6 +410,9 @@ ie_validas = {
 
 
 class ValidarIETest(TestCase):
+    def test_invalid_uf_length(self):
+        self.assertFalse(ie.validar("param", "123456789"))
+
     def test_invalid_uf(self):
         self.assertFalse(ie.validar("xx", "123"))
         self.assertFalse(ie.validar_param("xx", "123"))
