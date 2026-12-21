@@ -98,20 +98,21 @@ PARAMETERS = {
 
 
 def validar(uf, inscr_est):
-    result = True
-    try:
-        validar_by_uf = globals()["validar_%s" % uf]
-        if not validar_by_uf(inscr_est):
-            result = False
-    except KeyError:
-        if not validar_param(uf, inscr_est):
-            result = False
-    return result
+    if not inscr_est.strip():
+        return False
+
+    validar_by_uf = globals().get("validar_%s" % uf)
+    if validar_by_uf is not None:
+        return validar_by_uf(inscr_est)
+    return validar_param(uf, inscr_est)
 
 
 def validar_param(uf, inscr_est):
     if uf not in PARAMETERS:
-        return True
+        return False
+
+    if not inscr_est.strip():
+        return False
 
     tam = PARAMETERS[uf].get("tam", 0)
     inscr_est = inscr_est.strip().rjust(int(tam), "0")
