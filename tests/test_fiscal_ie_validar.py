@@ -410,6 +410,19 @@ ie_validas = {
 
 
 class ValidarIETest(TestCase):
+    def test_invalid_uf_length(self):
+        self.assertFalse(ie.validar("param", "123456789"))
+
+    def test_invalid_uf(self):
+        self.assertFalse(ie.validar("xx", "123"))
+        self.assertFalse(ie.validar_param("xx", "123"))
+
+    def test_empty_ie(self):
+        self.assertFalse(ie.validar("rj", ""))
+        for inscr_est in ("", " ", " \t\n"):
+            self.assertFalse(ie.validar("sp", inscr_est))
+            self.assertFalse(ie.validar_param("rj", inscr_est))
+
     def test_ie_invalidas(self):
         """Testa a validação de IEs Inválidas"""
         for uf in ie_invalidas:

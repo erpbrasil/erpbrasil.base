@@ -2,6 +2,13 @@
 Changelog
 =========
 
+Unreleased
+~~~~~~~~~~
+
+* Validação de inscrição estadual rejeita UFs desconhecidas ou malformadas e
+  entradas vazias ou compostas por espaços (#80).
+
+
 0.0.0 (2019-06-07)
 ~~~~~~~~~~~~~~~~~~
 
