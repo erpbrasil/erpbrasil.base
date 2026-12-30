@@ -427,3 +427,30 @@ class ValidarIETest(TestCase):
                     ie.validar(uf, i),
                     "Erro a validar inscrição estadual para a UF: %s" % uf,
                 )
+
+
+class ValidarIEIsentoTest(TestCase):
+    """IE "ISENTO" (contribuinte isento) não é um número: não deve ser
+    validada pelos algoritmos de dígito verificador de cada UF."""
+
+    ufs = ("ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to").split()
+
+    def test_isento_valido_em_todas_as_ufs(self):
+        for uf in self.ufs:
+            self.assertTrue(
+                ie.validar(uf, "ISENTO"),
+                "ISENTO deveria ser aceito para a UF: %s" % uf,
+            )
+
+    def test_isento_caixa_e_espacos(self):
+        self.assertTrue(ie.validar("sp", " isento "))
+        self.assertTrue(ie.validar("SP", "Isento"))
+
+    def test_isento_uf_desconhecida(self):
+        # Sem UF válida não há isenção a reconhecer.
+        self.assertFalse(ie.validar("xx", "ISENTO"))
+
+    def test_textos_parecidos_nao_sao_isento(self):
+        for texto in ["ISENTA", "ISENTO1", "1ISENTO", "ISEN TO"]:
+            self.assertFalse(ie.validar("sp", texto), texto)
+            self.assertFalse(ie.validar("rj", texto), texto)
