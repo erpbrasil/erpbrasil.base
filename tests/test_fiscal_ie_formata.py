@@ -390,3 +390,20 @@ class ValidateIETest(TestCase):
                     ie.formata(uf, i) in ies_formatadas[uf],
                     "Erro ao formatar inscrição estadual para a UF: %s" % uf,
                 )
+
+
+class FormataIEIsentoTest(TestCase):
+    """formata() não pode transformar "ISENTO" em zeros nem em vazio."""
+
+    def test_isento_preservado_em_todas_as_ufs(self):
+        ufs = ("ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to").split()
+        for uf in ufs:
+            self.assertEqual(
+                ie.formata(uf, "ISENTO"),
+                "ISENTO",
+                "ISENTO deveria ser preservado para a UF: %s" % uf,
+            )
+
+    def test_isento_normalizado(self):
+        self.assertEqual(ie.formata("sp", " isento "), "ISENTO")
+        self.assertEqual(ie.formata("RJ", "Isento"), "ISENTO")

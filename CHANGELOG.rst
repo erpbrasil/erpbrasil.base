@@ -65,3 +65,12 @@ Changelog
   cadastro fiscal da SEFAZ-MS (e-CCE, para comércio, indústria e serviço), além
   da iniciada por 28 (inscrições antigas e cadastro rural). O cálculo do dígito
   verificador é o mesmo (#76).
+
+
+Não lançado
+~~~~~~~~~~~
+
+* Inscrição estadual: ``ie.validar`` aceita o literal ``ISENTO`` (contribuinte
+  isento) para qualquer UF válida, sem passar pelos algoritmos de dígito
+  verificador, e ``ie.formata`` o preserva em vez de convertê-lo em zeros ou
+  vazio (#17).

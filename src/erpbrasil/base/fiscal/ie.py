@@ -97,7 +97,29 @@ PARAMETERS = {
 }
 
 
+# UFs com algoritmo próprio (validar_<uf>) além das de PARAMETERS.
+_UFS = frozenset(PARAMETERS) | {"ap", "ba", "go", "mg", "pe", "ro", "sp"}
+
+
+def _isento(uf, inscr_est):
+    """Contribuinte isento informa o literal "ISENTO" no lugar da IE
+    (campo IE da NF-e). Não é um número, então não passa pelos algoritmos
+    de dígito verificador nem pela formatação de cada UF. Só é reconhecido
+    para uma UF válida."""
+    return (
+        isinstance(uf, str)
+        and uf.lower() in _UFS
+        and isinstance(inscr_est, str)
+        and inscr_est.strip().upper() == "ISENTO"
+    )
+
+
 def validar(uf, inscr_est):
+    if _isento(uf, inscr_est):
+        return True
+    if isinstance(inscr_est, str) and inscr_est.strip().upper() == "ISENTO":
+        # "ISENTO" com UF desconhecida não é uma isenção reconhecível.
+        return False
     result = True
     try:
         validar_by_uf = globals()["validar_%s" % uf]
@@ -528,6 +550,8 @@ def validar_to(inscr_est):
 
 
 def formata(uf, inscr_est):
+    if _isento(uf, inscr_est):
+        return "ISENTO"
     try:
         formata_by_uf = globals()["formata_%s" % uf]
         inscr_est = formata_by_uf(inscr_est)
